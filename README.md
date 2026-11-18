@@ -46,7 +46,7 @@ The MWR has built-in browser based configuration which allows you to define the 
 4. Turn On MWR
 5. Connect to `MWR-WIFI-SETUP` network
 6. Remove Jumper
-6. Navigate browser to `192.168.1.1`
+6. Navigate browser to `192.168.4.1`
 7. Enter configuration Details and select `Save`
 8. The MWR will automatically restart into radio mode and begin playback
 
@@ -55,6 +55,8 @@ The MWR has built-in browser based configuration which allows you to define the 
 </br>
 
 > **Use SPIFF Files** </br> Alternatively you can enter configuration details directly into the configuration files (host, ssid, pass, url) located in the _data_ directory, this is preferred when mulitiple units require setup. 
+
+The configuration page is also reachable on a running unit at its LAN address (e.g. `http://<hostname>.local/`). It lists your saved streams (one per line in `stations.txt`) and the buttons let you switch the active stream without a reboot. If the unit cannot reach its WiFi network, it automatically falls back to the `MWR-WIFI-SETUP` access point so it can always be reconfigured.
 
 ## Firmware
 
@@ -66,7 +68,7 @@ Code for both the Arduino IDE and Plaform.io are included under the firmare dire
 
 > For Arduino 2.x & ESP32 2.x make sure to update line 65 of MWR.ino, EDIT: Don't use IDE 2.x, the ESPAsyncWebsever library has issues with it and lacks a SPIFFS upload tool
 
-> **Build team**: please use Arduino IDE _1.8.16_ with ESP32 lib _1.0.6_
+> **Build team**: please use Arduino IDE _1.8.16_ with ESP32 lib _1.0.6_ and ESP32-audioI2S _2.0.6_ (newer audioI2S releases use the new I2S driver API and/or much larger buffers that do not fit this firmware on the classic no-PSRAM ESP32)
 
 1. Download and install the following libaries:
 
@@ -74,7 +76,7 @@ Code for both the Arduino IDE and Plaform.io are included under the firmare dire
 
         * [AsyncTCP](https://github.com/me-no-dev/AsyncTCP) (Required for ESPAsyncWebServer)
 
-    * [ESP32-AudioI2S](https://github.com/schreibfaul1/ESP32-audioI2S)
+    * [ESP32-AudioI2S](https://github.com/schreibfaul1/ESP32-audioI2S) (tag _2.0.6_)
 
 2. Download and install the following Tools:
 
